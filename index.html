@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八年級國文 第二次月考</title>
+<style>
+:root{--bg:#fbf6ec;--card:#fff;--ink:#2b2a33;--muted:#6b6878;--line:#e5dccb;--ok:#1f8a4c;--okbg:#e5f6ec;--bad:#b4472f;--badbg:#fdeae5;--accent:#3f55b8;--warnbg:#fff3dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:20px;line-height:1.7}
+button{font:inherit;color:inherit;cursor:pointer}
+header.top{background:#fff;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:20}
+header.top .in{max-width:860px;margin:0 auto;padding:8px 14px}
+.title{font-size:22px;font-weight:800;margin:0}
+.sub{font-size:17px;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:10px 14px 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
+h2{font-size:24px;margin:0 0 8px}
+h3{font-size:21px;margin:14px 0 6px}
+.btn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-size:19px;min-height:48px;font-weight:600}
+.btn:hover:not([disabled]){border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:4px 12px;min-height:42px;font-size:18px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.jump button:focus-visible,input:focus-visible{outline:4px solid #b8c3ff;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.note{font-size:17px;color:var(--muted)}
+.field{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:20px}
+.field input{font:inherit;font-size:20px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fffdf8;width:9em}
+.field input.s{width:5em}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f6efe0}.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:0 12px;font-size:17px;font-weight:700}
+.ins{font-size:19px;color:var(--muted)}
+.stem{font-size:21px;font-weight:600;margin:8px 0}
+.zs{font-size:30px;font-weight:800;letter-spacing:.05em;margin:8px 0;word-break:break-all}
+.hl{color:var(--accent);background:#eef0ff;border-radius:8px;padding:0 4px}
+.pass{border:2px solid var(--line);background:#fffdf5;border-radius:14px;padding:10px 14px;margin:10px 0;max-height:38vh;overflow:auto;font-size:19px;line-height:1.85}
+.pass .pt{font-weight:800}.pass .src{text-align:right;color:var(--muted);font-size:17px}
+.box{border:2px solid #cfc3a8;border-radius:10px;padding:8px 12px;margin:10px 0;background:#fffdf5;font-size:19px;line-height:1.85}
+.opts{display:grid;gap:10px;margin:10px 0}.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 12px;min-height:58px;font-size:20px;line-height:1.55}
+.opt:hover:not([disabled]){border-color:var(--accent);background:#f4f6ff}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;background:#eee6d6;display:grid;place-items:center;font-weight:800;font-size:18px}
+.opt .T{flex:1;word-break:break-word}
+.opt.sel{border-color:var(--accent);background:#eef0ff}.opt.sel .L{background:var(--accent);color:#fff}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);opacity:.8}
+.opt.tried{background:#f1ede4;color:#8a8576;border-style:dashed}
+.bank{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+@media(max-width:520px){.bank{grid-template-columns:1fr}}
+.bank div{border:2px solid var(--line);border-radius:10px;padding:4px 10px;background:#fffdf5;font-size:19px}
+.bank b{color:var(--accent)}
+.msent{border-top:1px solid var(--line);padding:10px 0}
+.blank{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--accent);text-align:center;font-weight:700;color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{width:50px;height:46px;border:2px solid var(--line);background:#fff;border-radius:12px;font-weight:800;font-size:19px}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.used{opacity:.4}
+.chip.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.jump button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:17px}
+.jump button.a{background:#eef0ff;border-color:#aab4f0}
+.jump button.cur{outline:4px solid #b8c3ff}
+.jump .sep{flex-basis:100%;font-size:17px;color:var(--muted);margin-top:4px}
+.big{font-size:44px;font-weight:800;line-height:1.2}
+.fb{border-radius:14px;padding:8px 12px;margin:8px 0;font-size:18px}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)}
+.fb.warn{background:var(--warnbg);border:2px solid #e8b865}
+.exp{white-space:pre-wrap;font-size:18px;color:#3d3b48}
+textarea{width:100%;min-height:90px;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:8px;background:#fffdf8;word-break:break-all}
+.fixc{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:#fff}
+.fixc.done{border-color:var(--ok);background:#f4fbf7}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><p class="title" id="ttl"></p><div class="sub" id="sub"></div></div><button class="btn" id="b_home" style="flex:none;padding:6px 14px">🏠 回首頁</button></div></header>
+<div class="wrap" id="app"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+// ================= 設定（老師可修改）=================
+var CFG = {
+  TITLE: "八年級國文科 第二次月考",
+  RANGE: "第四課 愛蓮說、第五課 生命中的碎珠、第六課 鳥、自學選文二 一團人生",
+  TEACHER_URL: "teacher.html",   // 教師後台網頁（放在同一個資料夾）
+  CLOUD_URL: "https://script.google.com/macros/s/AKfycbz20LHV9kWZuI1eVs6mn0xSnUQ1fxR9AupCrHfo0wTbzZ4MQEeKw8oMZWvZK-yvLwo6-g/exec",          // 貼上 Google Apps Script「網頁應用程式」網址（結尾 /exec），學生交卷時會自動送到老師的 Google 試算表。留空＝只產生成績代碼
+  PTS: { Z: 2, M: 2, Q: 2 },  // 國字注音、配合題、選擇題 每題配分（20×2 + 5×2 + 25×2 = 100）
+  TWIN_RATE: 0.5          // 再考時：上次答對的題目，有多少機率換成「類似題」（答錯的題目一定換成類似題）
+};
+
+// ================= 題庫 =================
+var QB=[[{"q": "下列「 」中的國字，何者讀音前後相同？", "opts": ["「鮮」為人知／屢見不「鮮」", "「盛」情難卻／「盛」況空前", "「予」取予求／贈「予」官位", "守正不「阿」／吳下「阿」蒙"], "ans": 1, "exp": "(A)ㄒㄧㄢˇ／ㄒㄧㄢ　(B)ㄕㄥˋ　(C)ㄩˊ／ㄩˇ　(D)ㄜ／ㄚ", "lab": "愛蓮說單選1｜下列「」中的國字，何者讀音前後相"}, {"q": "下列「 」中的形似字，何組前後讀音相同？", "opts": ["集「腋」成裘／獎「掖」後進", "鞭「辟」入裡／窮鄉「僻」壤", "「謁」見君王／響「遏」行雲", "「撇」清關係／鬧起「彆」扭"], "ans": 0, "exp": "(A)ㄧㄝˋ　(B)ㄅㄧˋ／ㄆㄧˋ　(C)ㄧㄝˋ／ㄜˋ　(D)ㄆㄧㄝ／ㄅㄧㄝˋ", "lab": "碎珠單選1｜下列「」中的形似字，何組前後讀音"}], [{"q": "下列「 」中的注音寫成國字後，何者字形相同？", "opts": ["疾病「ㄇㄢˋ」延／「ㄇㄢˋ」不經心", "崇洋「ㄇㄟˋ」外／夢「ㄇㄟˋ」以求", "一塵不「ㄖㄢˇ」／耳濡目「ㄖㄢˇ」", "斑駁「ㄌㄨˋ」離／餐風「ㄌㄨˋ」宿"], "ans": 2, "exp": "(A)蔓／漫　(B)媚／寐　(C)染　(D)陸／露", "lab": "愛蓮說單選2｜下列「」中的注音寫成國字後，何者"}, {"q": "下列「 」中的注音寫成國字後，何者字形相同？", "opts": ["一清二「ㄔㄨˇ」／「ㄔㄨˇ」潤而雨", "高「ㄐㄩˋ」枝頭／龍蟠虎「ㄐㄩˋ」", "聲名大「ㄗㄠˋ」／稍安勿「ㄗㄠˋ」", "「ㄕㄨˋ」忽即逝／心「ㄕㄨˋ」不正"], "ans": 1, "exp": "(A)楚／礎　(B)踞　(C)噪／躁　(D)倏／術。（礎潤而雨：比喻從微小的跡象中，就能知道事物的真相及發展。）", "lab": "鳥單選2｜下列「」中的注音寫成國字後，何者"}], [{"q": "下列「 」中的字義，何組前後相同？", "opts": ["濯清漣「而」不妖／未至，道渴「而」死", "水陸草木「之」花，可愛者甚蕃／鞭數十，驅「之」別院", "「自」李唐來，世人盛愛牡丹／定伯「自」渡，漕漼作聲", "可遠觀而不可褻玩「焉」／宅邊有五柳樹，因以為號「焉」"], "ans": 3, "exp": "(A)卻／而後　(B)的／代詞，指癩蝦蟆　(C)從／己身　(D)句末助詞，無義", "lab": "愛蓮說單選3｜下列「」中的字義，何組前後相同？"}, {"q": "下列「 」中的字義，何組前後意義最相近？", "opts": ["臨風「顧」盼／奮不「顧」身", "「觸」手可及／一「觸」即發", "拖「曳」漁網／搖「曳」生姿", "養精蓄「銳」／感覺敏「銳」"], "ans": 1, "exp": "(A)看／關注、照應　(B)碰到　(C)牽引／飄搖　(D)精強的力量／精明、靈敏。", "lab": "鳥單選3｜下列「」中的字義，何組前後意義最"}], [{"q": "下列「 」中的注音寫成國字後，何者前後相同？", "opts": ["劍及「ㄌㄩˇ」及／「ㄌㄩˇ」試不爽", "分身「ㄈㄚˊ」術／「ㄈㄚˊ」人問津", "「ㄌㄧˋ」精圖治／砥志「ㄌㄧˋ」行", "「ㄓㄥˋ」重其事／鐵「ㄓㄥˋ」如山"], "ans": 1, "exp": "(A)履／屢　(B)乏　(C)勵／礪　(D)鄭／證", "lab": "碎珠單選2｜下列「」中的注音寫成國字後，何者"}, {"q": "下列「 」中的注音，何組寫成國字後兩兩相同？", "opts": ["洗心「ㄍㄜˊ」面／獨樹一「ㄍㄜˊ」", "耳「ㄊㄧˊ」面命／眼淚潰「ㄊㄧˊ」", "走火入「ㄇㄛˊ」／「ㄇㄛˊ」肩接踵", "舉手「ㄊㄡˊ」足／自「ㄊㄡˊ」羅網"], "ans": 3, "exp": "(A)革／格　(B)提／堤　(C)魔／摩　(D)投。", "lab": "一團人生單選2｜下列「」中的注音，何組寫成國字後"}], [{"q": "下列「 」中的國字，何者讀音相同？", "opts": ["不容置「喙」／大筆如「椽」", "「黛」青山色／面目「黧」黑", "歌聲「嘹」亮／行「潦」川流", "「瞵」視昂藏／「遴」選人才"], "ans": 3, "exp": "(A)ㄏㄨㄟˋ／ㄔㄨㄢˊ　(B)ㄉㄞˋ／ㄌㄧˊ　(C)ㄌㄧㄠˊ／ㄌㄠˇ　(D)ㄌㄧㄣˊ。（大筆如椽：用以稱揚著名作品、作家或寫作才能極高。）", "lab": "鳥單選1｜下列「」中的國字，何者讀音相同？"}, {"q": "下列「 」中的國字，何組讀音前後相同？", "opts": ["偏鄉僻「壤」／熙來「攘」往", "原地盤「桓」／斷「垣」殘壁", "心肌「梗」塞／骨「鯁」在喉", "「箇」中翹楚／「痼」疾發作"], "ans": 2, "exp": "(A)ㄖㄤˇ／ㄖㄤˊ　(B)ㄏㄨㄢˊ／ㄩㄢˊ　(C)ㄍㄥˇ　(D)ㄍㄜˋ／ㄍㄨˋ。（骨鯁在喉：比喻心中有事，不吐不快。）", "lab": "一團人生單選1｜下列「」中的國字，何組讀音前後相"}], [{"q": "「正因為點點滴滴的時間，都可能是致勝的關鍵」，此段文字中「致」的意義與下列何者最接近？", "opts": ["因病「致」死", "送禮「致」謝", "專心「致」志", "一夜「致」富"], "ans": 3, "exp": "(A)造成　(B)表示　(C)竭盡　(D)與題幹皆解釋為「獲得」。", "lab": "碎珠單選3｜「正因為點點滴滴的時間，都可能是"}, {"q": "下列「 」中的字義，何組前後相同？", "opts": ["始料未「及」／推己「及」人", "「承」接工作／「承」先啟後", "彈無「虛」發／徒有「虛」名", "親「臨」現場／「臨」危不亂"], "ans": 0, "exp": "(A)達到　(B)蒙受、接受／繼續、繼承　(C)白白的／不真實的　(D)來到／面對。", "lab": "一團人生單選3｜下列「」中的字義，何組前後相同？"}], [{"q": "下列「 」中的字，何組讀音前後相同？", "opts": ["這位「雕」刻大師看到花園裡的花朵紛紛「凋」零，不禁為之傷感", "他被宣告判刑後神情悲「愴」，絲毫不見當時怒「嗆」法官的囂張氣焰", "參加「競」賽時，他每一步都戰戰「兢」兢，深怕不小心錯失晉級機會", "經過長時間的省吃儉用，弟弟終於買到他「嚮」往已久的高級音「響」"], "ans": 0, "exp": "(A)ㄉㄧㄠ　(B)ㄔㄨㄤˋ／ㄑㄧㄤˋ　(C)ㄐㄧㄥˋ／ㄐㄧㄥ　(D)ㄒㄧㄤˋ／ㄒㄧㄤˇ", "lab": "段考一7｜下列「」中的字，何組讀音前後相同"}, {"q": "下列「 」中的多音字，何組讀音兩兩相同？", "opts": ["「著」書立說／不「著」痕跡", "「撇」開不管／兩「撇」鬍子", "「翹」首盼望／業界「翹」楚", "品「行」端正／「行」為標竿"], "ans": 2, "exp": "(A)ㄓㄨˋ／ㄓㄨㄛˊ　(B)ㄆㄧㄝ／ㄆㄧㄝˇ　(C)ㄑㄧㄠˊ　(D)ㄒㄧㄥˋ／ㄒㄧㄥˊ", "lab": "段考一19｜下列「」中的多音字，何組讀音兩兩"}], [{"q": "下列文句，何者用字完全正確？", "opts": ["他明明督見有人惡意丟棄垃圾，卻只想著迅速逃離現場", "人際關係措綜複雜，尤其是涉及個人利益時，更要小心", "面對問題若只會哭哭啼啼、怨天尤人，怎麼學會成長呢", "小萱即便外貌如初水芙蓉，但勝氣凌人的態度讓人敬而遠之"], "ans": 2, "exp": "(A)督→瞥　(B)措→錯　(D)初→出、勝→盛", "lab": "段考一8｜下列文句，何者用字完全正確？"}, {"q": "下列文句，何者用字完全正確？", "opts": ["學生聽到鈴聲之後，迫不急待的收拾書包回家", "做任何事情都得一鼓作氣，才能維持最佳狀態", "經過連日審訊，嫌犯才百班不願地說出事發經過", "商場上順息萬變，今天是朋友，明天可能變成敵人"], "ans": 1, "exp": "(A)急→及　(C)班→般　(D)順→瞬", "lab": "段考一10｜下列文句，何者用字完全正確？"}], [{"q": "下列「 」中的字，何組字義兩兩相同？", "opts": ["「獨」木難支／無「獨」有偶", "寡廉「鮮」恥／屢見不「鮮」", "延年「益」壽／開卷有「益」", "「漫」不經心／「漫」山遍野"], "ans": 0, "exp": "(A)單一　(B)少／新奇　(C)增加／好處　(D)不加拘束／遍布", "lab": "段考一15｜下列「」中的字，何組字義兩兩相同"}, {"q": "下列文句中的「而」字，何者意義與「出淤泥而不染」的「而」字相同？", "opts": ["學「而」時習之，不亦樂乎", "百足之蟲，死「而」不僵", "人「而」無信，不知其可也", "既醉「而」退，曾不吝情去留"], "ans": 1, "exp": "(B)與題幹皆解釋為「卻」　(A)(D)而後　(C)如果", "lab": "段考一4｜下列文句中的「而」字，何者意義與"}], [{"q": "「予獨愛蓮之出淤泥而不染。」此段文字凸顯出君子的何種特質？", "opts": ["孜孜不倦，不懈怠懶惰", "潔身自愛，不同流合汙", "廉潔奉公，不徇私舞弊", "隨遇而安，不耿耿於懷"], "ans": 1, "exp": "", "lab": "愛蓮說單選6｜「予獨愛蓮之出淤泥而不染。」此段"}, {"q": "「中通外直，不蔓不枝。」此段文字凸顯出君子的何種特質？", "opts": ["胸懷坦蕩，不結黨營私", "豁達大度，不褊狹小器", "明辨是非，不混淆黑白", "慷慨大方，不吝嗇小氣"], "ans": 0, "exp": "", "lab": "愛蓮說單選7｜「中通外直，不蔓不枝。」此段文字"}], [{"q": "「菊，花之隱逸者也；牡丹，花之富貴者也；蓮，花之君子者也。」此段文字中作者對「菊」、「蓮」和「牡丹」的評價，下列敘述何者正確？", "opts": ["牡丹花與蓮花、菊花相比，毫不遜色", "菊花代表冷漠無情、事不關己的隱士", "蓮花代表處於塵世之中，卻堅持自己理想的君子", "牡丹代表個性平易近人，吸引眾多愛慕者的富家子弟"], "ans": 2, "exp": "", "lab": "愛蓮說單選9｜「菊，花之隱逸者也；牡丹，花之富"}, {"q": "「噫！菊之愛，陶後鮮有聞。蓮之愛，同予者何人？牡丹之愛，宜乎眾矣！」此段文字主要想表達何種要旨？", "opts": ["懷抱理想的人比比皆是", "追名逐利的人消失殆盡", "世上許多人都能棄惡從善", "守正不阿的人已不復多見"], "ans": 3, "exp": "", "lab": "愛蓮說單選10｜「噫！菊之愛，陶後鮮有聞。蓮之愛"}], [{"q": "「蓮之愛」的「之」字是結構性助詞，表賓語提前。下列「 」中的字，何者不是賓語提前的用法？", "opts": ["項為「之」強", "牡丹「之」愛", "馬首「是」瞻", "主義「是」從"], "ans": 0, "exp": "(A)代詞，指「抬頭看蚊子飛」一事。", "lab": "愛蓮說單選13｜「蓮之愛」的「之」字是結構性助詞"}, {"q": "「蓮之愛」一句使用賓語提前的技巧，其中「之」字為助詞。下列文句，何者使用相同手法？", "opts": ["何懼「之」有", "茲若人「之」儔乎", "今「之」孝者，是謂能養", "昂首觀「之」，項為之強"], "ans": 0, "exp": "(B)(C)介詞，的　(D)代詞，指蚊子", "lab": "段考一9｜「蓮之愛」一句使用賓語提前的技巧"}], [{"q": "下列與「花卉」有關的詞語，何者運用最正確？", "opts": ["這支舞團的舞者素質大多參差不齊，舞技拙劣，可說是「牡丹雖好，全仗綠葉扶持」", "他們交往多年，卻因價值觀不合而分手，最後搞得「落花有意，流水無情」的下場", "經過多年的努力奮鬥，這項計畫竟達到「有意栽花花不發，無心插柳柳成陰」的成果", "人生不可能永遠處於順境，所謂「人無千日好，花無百日紅」，得抱持居安思危的態度"], "ans": 3, "exp": "(A)「牡丹雖好，全仗綠葉扶持」比喻一個人即使再能幹，也需要靠別人的幫助　(B)「落花有意，流水無情」比喻一方有意，另一方卻無情　(C)「有意栽花花不發，無心插柳柳成陰」比喻有意圖、有計畫去做的事常無法成功，而無意中的行動卻獲得意外的成效　(D)「人無千日好，花無百日紅」比喻人世變化無常，不可能永遠處於順境。", "lab": "愛蓮說單選17｜下列與「花卉」有關的詞語，何者運"}, {"q": "下列文句中的諺語都與「花」有關，請問何者使用正確？", "opts": ["如果他一直是「柳暗花明又一村」，那即便你付出再多也只是枉然", "要我配合他？除非「有意栽花花不發，無心插柳柳成陰」，否則想都別想", "時間多麼珍貴，要謹記「莫待無花空折枝」的道理，別等光陰逝去才惋惜", "先別對目前的困境絕望，所謂「人無千日好，花無百日紅」，事情總會有轉機"], "ans": 2, "exp": "(A)比喻絕處逢生，忽現轉機。(B)比喻有意圖、有計畫去做的事常無法成功，而無意中的行動卻獲得意外的成效。(D)比喻人世變化無常，不可能永遠處於順境。", "lab": "段考二10｜下列文句中的諺語都與「花」有關，"}], [{"q": "「在一個空無一物的箱子裡，我們最初可以放進一些大石頭，等到再也放不進大石頭時，餘下的空隙，我們可放進不少小石頭；當小石頭已放滿時，還可容納許多細沙；等到細沙也把箱子裡所有的空間都填實了，我們仍可再注入不少清水……。」此段文字所想表達的要旨為何？", "opts": ["將時間細分成大小相同的等分，才好加以掌握", "時間像是可以被分割的空間，再小都值得利用", "當時間被切割成零碎的片刻，就難以善加運用", "只有將時間全數集中，才能夠有效地加以運用"], "ans": 1, "exp": "(B)題幹以「空箱子」比喻時間，說明只要安排得當，都能逐步填滿，加以利用。", "lab": "碎珠單選7｜「在一個空無一物的箱子裡，我們最"}, {"q": "「積沙能夠成塔，集腋可以成裘」，此段文字所想表達的要旨與下列何者最接近？", "opts": ["老者安之，朋友信之，少者懷之", "譬如為山，未成一簣，止，吾止也", "不積跬步，無以至千里，不積小流，無以成江海", "不登高山，不知天之高也；不臨深谿，不知地之厚也"], "ans": 2, "exp": "(C)不積累一步半步的行程，就沒辦法達到千里之處；不積累小河流，就沒辦法匯成江海。", "lab": "碎珠單選8｜「積沙能夠成塔，集腋可以成裘」，"}], [{"q": "有關生命中的碎珠一文的寫作手法，下列敘述何者有誤？", "opts": ["文末以譬喻說理，勉勵讀者要積極充實人生", "通篇文章以「夾敘夾議」的方式，強調善用零碎時間的重要", "文中列舉古今中外的人物事例，藉以闡揚「善用時間」之觀念", "首段採取「開門見山法」，點出生命是無數破碎的時間的組合"], "ans": 3, "exp": "(D)首段舉生活事例引題，以科技產品的更新發展，說明現今是個「快節奏的時代」。", "lab": "碎珠單選10｜有關生命中的碎珠一文的寫作手法，"}, {"q": "關於生命中的碎珠一文，下列選項何者說明錯誤？", "opts": ["能掌握零碎時間的人能讓生活更加充實", "引用古今中外的事例與名言增強說服力", "文末以具體的比喻，強調善用零碎時間的重要性", "文章多次使用映襯修辭，利用正反例子造成反差"], "ans": 3, "exp": "(D)僅使用多個正面例子，強調善用零碎時間的重要性與好處。", "lab": "碎珠單選13｜關於生命中的碎珠一文，下列選項何"}], [{"q": "「牠像虹似地一下就消逝了，牠留下的是無限的迷惘。」此段文字主要想表達何種要旨？", "opts": ["鳥類壽命不長，讓主人不免憂心", "鳥類從籠裡逃出，瞬間就飛走了", "鳥類快速飛走，作者心裡感到落寞", "鳥類的遷徙讓作者聯想到逃難歷程"], "ans": 2, "exp": "", "lab": "鳥單選8｜「牠像虹似地一下就消逝了，牠留下"}, {"q": "「再令人觸目的就是那些偶然一見的囚在籠裡的小鳥兒了，但是我不忍看。」作者以此段文字作為結尾，最可能想營造出何種效果？", "opts": ["強調鳥類過著衣食無虞的生活", "抒發鳥類已被捕捉殆盡的悲慟", "流露出對鳥的關愛與憐憫之情", "惋嘆自己無法養鳥的無奈可惜"], "ans": 2, "exp": "", "lab": "鳥單選10｜「再令人觸目的就是那些偶然一見的"}], [{"q": "下列哪一句型屬於「主語＋斷語」的判斷句？", "opts": ["儉，美德也", "牡丹之愛，宜乎眾矣", "自李唐來，世人甚愛牡丹", "水陸草木之花，可愛者甚蕃"], "ans": 0, "exp": "(B)(D)表態句　(C)敘事句。", "lab": "鳥單選16｜下列哪一句型屬於「主語＋斷語」的"}, {"q": "句子的基本結構是由「主語＋謂語」兩個部分所組成。下列篇名，何者是結構完整的句子？", "opts": ["背影", "慈烏夜啼", "無心的錯誤", "音樂家與職籃巨星"], "ans": 1, "exp": "", "lab": "鳥單選17｜句子的基本結構是由「主語＋謂語」"}], [{"q": "一團人生一文中提及有一群來自屏東的大家族要去普吉島，下列何者為他們計畫前往的原因？", "opts": ["因為當時旅行社主打促銷活動", "實現爺爺親臨電影場景的夢想", "他們報名參與電影的拍攝活動", "他們久違地要前往此地區探親"], "ans": 1, "exp": "", "lab": "一團人生單選11｜一團人生一文中提及有一群來自屏東"}, {"q": "本文所認為的旅遊業的「核心價值」，為下列何者？", "opts": ["創造旅客的回憶與幸福", "包辦旅客們的種種事務", "讓旅客有最頂級的享受", "接觸到不同屬性的旅客"], "ans": 0, "exp": "", "lab": "一團人生單選12｜本文所認為的旅遊業的「核心價值」"}], [{"q": "下列關於「鳥類」的諺語，何者使用正確？", "opts": ["這間公司雖然規模不大，仍是分工詳細，可謂是「燕雀安知鴻鵠之志」", "面對經濟難關，這對夫妻選擇離婚，真是「螳螂捕蟬，黃雀在後」，讓人不勝唏噓", "自從家境好轉，生活變得富裕，他開始變得奢侈浪費，真是「麻雀雖小，五臟俱全」", "為了一點蠅頭小利，不惜大打出手，甚至險些喪命，難怪常言道：「人為財死，鳥為食亡」"], "ans": 3, "exp": "(A)比喻庸俗者無法理解志向遠大者的抱負。(B)比喻眼光短淺，只貪圖眼前利益而不顧後患。(C)比喻事物雖小，卻也樣樣俱全。(D)指人為謀取錢財而不惜生命，就像鳥為了覓食而喪生一樣。", "lab": "段考二2｜下列關於「鳥類」的諺語，何者使用"}, {"q": "下列關於鳥類象徵的涵義配對，何者有誤？", "opts": ["「雁」書猶未返，角馬無歸年：小船", "願截惡木之根，傾「梟」獍之古巢：奸惡之人", "其間旦暮聞何物？「杜鵑」啼血猿哀鳴：哀戚", "間關「鶯」語花底滑，幽咽泉流水下灘：鳴聲美妙"], "ans": 0, "exp": "(A)應為「書信」。古代有「鴻雁傳書」的說法。(B)梟獍：比喻不孝的人或凶狠忘恩的人。梟，食母的惡鳥。獍，音ㄐㄧㄥˋ，食父的惡獸。", "lab": "段考二6｜下列關於鳥類象徵的涵義配對，何者"}], [{"q": "下列語句，何者沒有語病？", "opts": ["近期石油價格節節攀升，讓許多駕駛大呼荷包失血", "多虧他的粗心大意，如今才會犯下無法彌補的錯誤", "在聽取了主辦人的說明之後，參與者紛紛表示贊同，提出質疑", "為了減免碳排量，當局制定法規，希望能看到空汙指數的驟減"], "ans": 0, "exp": "(B)「多虧」指幸虧、幸好。宜用「由於」。(C)「贊同」指贊成、同意。宜用「不滿」。(D)「減免」指減輕或免除。宜用「減少」。", "lab": "段考二3｜下列語句，何者沒有語病？"}, {"q": "下列文句，何者文意合理且通順流暢、用詞最恰當？", "opts": ["感謝有你的陪襯，才讓我順利走出傷痛的記憶", "如果能在作文中堆砌詞藻，將讓文章更加豐沛而扎實", "經過主辦單位的精心安排，使整場活動銜接流暢、得宜", "我對自己的無心之過頗感非常抱歉，請讓我有彌補的機會"], "ans": 2, "exp": "(A)「陪襯」是指用別的事物來襯托，使主體更明顯突出，應作「陪伴」。(B)「堆砌詞藻」形容文章中堆積大量華麗而無內容的詞藻。(D)「頗」即有非常之意。", "lab": "段考二16｜下列文句，何者文意合理且通順流暢"}], [{"q": "許多植物都有約定俗成的象徵意義，請問下列植物與使用情境的配對，何者最恰當？", "opts": ["江先生想祝賀媽媽母親節快樂：梅花", "張先生送給女友以慶祝浪漫的情人節：蓮花", "陳太太送給當選的民意代表，表達對他的期許：竹子", "黃小姐送給即將出國求學的友人，聊表離別之意：蘭花"], "ans": 2, "exp": "(A)「梅花」象徵「堅忍不拔」，應為「康乃馨」。(B)「蓮花」象徵「不同流合汙」，應為「玫瑰」。(C)「竹子」象徵「高風亮節」。(D)「蘭花」象徵「清雅脫俗」，應為「楊柳」。", "lab": "段考二11｜許多植物都有約定俗成的象徵意義，"}, {"q": "中國古典詩、詞、書、畫或瓷器上常見吟詠或描繪松、竹、梅，且美稱其為「歲寒三友」。下列文句中的缺空處，何者為「歲寒三友」之一？", "opts": ["他們兩人理念相似、性格相近，因而義結金□", "他一張舌粲□花的嘴，為公司帶來驚人的業績", "看他一副胸有成□的樣子，想必是做好萬全的準備", "人要懂得投□報李、禮尚往來，而非一味接受他人的饋贈"], "ans": 2, "exp": "(A)蘭。(B)蓮。(C)竹。歲寒三友為「松」、「竹」、「梅」。(D)桃。", "lab": "段考二15｜中國古典詩、詞、書、畫或瓷器上常"}], [{"q": "下列文句中的成語，何者使用最正確？", "opts": ["唯有「去蕪存菁」，才能有效使用資源，並發揮最大的效益", "夏天到了，若是能在海邊「童山濯濯」一番，必定暑氣全消", "妹妹管理物品能力很差，總是「秋扇見捐」，讓師長頭痛不已", "常做善事的張太太展現「里仁為美」的風采，年過半百卻風韻猶存"], "ans": 0, "exp": "(B)指無草木的樣子，後多用以形容人禿頭、無髮。(C)比喻人不再年輕貌美而遭受冷落。(D)指選擇住處應挑有仁風的地方。", "lab": "段考二4｜下列文句中的成語，何者使用最正確"}, {"q": "請問下列文句「 」中的詞語，何者使用正確？", "opts": ["善逸事務繁忙，應酬眾多，時間常「不敷」使用", "他無意間「端詳」肇事現場，連著好幾天都睡不著覺", "站在陽明山上「仰望」，所有的建築物就像模型般小巧可愛", "妹妹仔細「瀏覽」櫥櫃裡的藝術品，研究其中的紋路與刻痕"], "ans": 0, "exp": "(B)指詳細察看，應改為「目睹」。(C)抬頭向上看，應改為「俯視」。(D)指大略看看，應改為「端詳」。", "lab": "段考二19｜請問下列文句「」中的詞語，何者使"}], [{"q": "「大雪紛飛的夜晚，向窗外望去，月色與雪色相互呼應，散發著□□的白色光芒。」依據此段文字，□□最適合填入下列何者？", "opts": ["皤皤", "皚皚", "綿綿", "浩浩"], "ans": 1, "exp": "(A)頭髮白的樣子。皤，音ㄆㄛˊ。(B)潔白的樣子。(C)形容連續不絕。(D)水流盛大的樣子。", "lab": "段考二7｜「大雪紛飛的夜晚，向窗外望去，月"}, {"q": "「男性必須攝取足夠的養分，並培養每週三百分鐘、定期運動的良好習慣，才能達到□□□□的體型目標。」以上是醫生提供的健康指南，請問缺空處填入下列何者最適切？", "opts": ["亭亭玉立", "高頭大馬", "老態龍鍾", "年高德劭"], "ans": 1, "exp": "(A)形容女子體態秀麗的樣子。(B)形容人的身材高大。(C)形容年老體衰，行動遲緩不靈活。(D)形容年紀大而有德望。", "lab": "段考二9｜「男性必須攝取足夠的養分，並培養"}], [{"q": "根據本文內容，作者所見景致為何？", "opts": ["上弦月照映荷塘水面微動，景象斑駁多變難辨", "殘月西沉，映照荷塘深處，花影稀疏略顯孤寂", "新月微光下的荷塘隱約可見，景色清冷略幽淡", "輪月薄雲微掩，荷塘如夢似幻，氣氛靜謐柔美"], "ans": 3, "exp": "根據「雖然是滿月，天上卻有一層淡淡的雲，所以不能朗照」可知答案選(D)。", "passage": "hltz", "lab": "愛蓮說閱讀1｜根據本文內容，作者所見景致為何？"}, {"q": "根據臺灣學生與外籍生不同的回答，何者是陳幸蕙與在大學任教朋友心生感嘆的原因？", "opts": ["臺灣的青少年常承受過大的升學及人際壓力", "臺灣學生較外籍生少了對世界的關懷與眼界", "國際局勢動盪，外籍生失去無憂的青春歲月", "外籍學生相比臺灣學生更缺少對自我的探索"], "ans": 1, "exp": "", "passage": "waiji", "lab": "碎珠閱讀1｜根據臺灣學生與外籍生不同的回答，"}], [{"q": "關於本文的寫作手法，下列敘述何者正確？", "opts": ["透過豐富的想像力描摹月光下的荷塘景物", "以誇飾技巧著墨荷葉的雅緻和荷花的娉婷", "運用正反對比，呈現荷塘年代前後的演變", "引用歷史典故，論述興建荷塘的艱苦歷程"], "ans": 0, "exp": "(B)應是以譬喻技巧著墨荷葉的雅緻和荷花的娉婷　(C)未用正反對比呈現荷塘年代前後的演變　(D)未引用歷史典故論述興建荷塘的艱苦歷程。", "passage": "hltz", "lab": "愛蓮說閱讀2｜關於本文的寫作手法，下列敘述何者"}, {"q": "根據本文，請推論下列哪一段話最有可能是本文的結論？", "opts": ["你的名字，濃縮了我們的全部的、永遠的祝福；名字跟著你一生，祝福也就跟著你一生", "在每天的閱讀中，不只讀白紙黑字的書，更能熱情用心地去讀—人間、世界、地球這本大書", "然而，心所在的地方仍是—家，再可嘆、再浪漫的異國風光與情調也挽留不住，淡化不了一種牽繫", "名次不重要，重要的是他在過程中「玩」得很愉快，並且還結交了幾個志同道合的朋友，才是重點所在"], "ans": 1, "exp": "本文從「問卷調查」切入：外籍生關注的是戰爭、歧視、環境、意識型態等全球議題，相較之下，臺灣學生多聚焦於個人感受、生活小事，對世界的關注太少，較缺乏國際觀與人文關懷。故作者希望臺灣學生能夠拓展視野與知識，故答案選(B)。", "passage": "waiji", "lab": "碎珠閱讀2｜根據本文，請推論下列哪一段話最有"}]];
+var PASS={"hltz": {"title": "閱讀題組（荷塘月色）", "text": "曲曲折折的荷塘上面，彌望到的是田田的葉子。葉子出水很高，像亭亭的舞女的裙。層層的葉子中間，零星地點綴著些白花，有裊娜地開著的，有羞澀地打著朵兒的；正如一粒粒的明珠，又如碧天裡的星星，又如剛出浴的美人。微風過處，送來縷縷清香，彷彿遠處高樓上渺茫的歌聲似的。這時候葉子與花也有一絲的顫動，像閃電般，霎時傳過荷塘的那邊去了。葉子本是肩並肩密密地挨著，這便宛然有了一道凝碧的波痕。葉子底下是脈脈的流水，遮住了，不能見一些顏色；而葉子卻更見風致了。\n月光如流水一般，靜靜地瀉在這一片葉子和花上。薄薄的青霧浮起在荷塘裡。葉子和花彷彿在牛乳中洗過一樣；又像籠著輕紗的夢。雖然是滿月，天上卻有一層淡淡的雲，所以不能朗照；但我以為這恰是到了好處。酣眠固不可少，小睡也是別有風味的。月光是隔了樹照過來的，高處叢生的灌木，落下參差的斑駁的黑影，峭楞楞如鬼一般；彎彎的楊柳的稀疏的倩影，卻又像是畫在荷葉上。塘中的月色並不均勻；但光與影有著和諧的旋律，如小提琴上奏著的名曲。", "src": "（改寫自朱自清 荷塘月色）"}, "waiji": {"title": "閱讀題組（翁山蘇姬與曼德拉）", "text": "那是學校對外籍生所做的問卷調查，其中一個簡單的問題是：「你最不喜歡的事情是什麼？」\n來自歐、美、日本、甚至非洲的十幾位外籍生中，一半以上的回答是—最不喜歡戰爭、種族歧視、性別歧視、文化偏見、僵固的意識型態、地球暖化、核武威脅所帶來的生存困境等。\n懷著好奇心，我以相同課題問本地學生。得到的回答則多是—最不喜歡被爸媽管、考試時感冒、被別人誤解、失敗的感覺、不確定的狀態、女朋友劈腿、好不容易盼到的郊遊烤肉那天卻下雨、畢業即失業的壓力等。\n於是，我想起一位在大學任教的朋友曾慨嘆，有一次他上課提到翁山蘇姬，學生竟以為是一位日本偶像劇明星。\n「但這還不算最壞的，」朋友說：「有其他學校老師說，他們學校學生以為，曼德拉，是便利超商或星巴克推出的新款咖啡名！……」", "src": "（改寫自陳幸蕙 翁山蘇姬與曼德拉）"}};
+// 國字注音：t='Z' 給注音選國字；t='P' 給國字選注音。a=正確答案、d=誤答選項、f=完整詞語
+var ZW = {
+ "L04-1":{t:"Z",s:"「ㄧˊ」指氣使",a:"頤",d:["怡","移","宜"],f:"頤指氣使"},
+ "L04-2":{t:"Z",s:"閒情「ㄧˋ」致",a:"逸",d:["憶","毅","譯"],f:"閒情逸致"},
+ "L04-3":{t:"Z",s:"「ㄉㄨㄣ」親睦鄰",a:"敦",d:["墩","噸","蹲"],f:"敦親睦鄰"},
+ "L04-4":{t:"Z",s:"惻「ㄧㄣˇ」之心",a:"隱",d:["引","蚓","飲"],f:"惻隱之心"},
+ "L04-5":{t:"Z",s:"荒煙「ㄇㄢˋ」草",a:"蔓",d:["漫","慢","幔"],f:"荒煙蔓草"},
+ "L04-6":{t:"P",s:"「褻」瀆",a:"ㄒㄧㄝˋ",d:["ㄒㄧㄝˇ","ㄕㄜˋ","ㄧㄝˋ"],f:"褻瀆"},
+ "L04-7":{t:"P",s:"泥沙「淤」積",a:"ㄩ",d:["ㄩˊ","ㄩˇ","ㄧㄡ"],f:"泥沙淤積"},
+ "L04-8":{t:"P",s:"童山「濯」濯",a:"ㄓㄨㄛˊ",d:["ㄓㄨㄛˋ","ㄗㄨㄛˊ","ㄔㄨㄛˊ"],f:"童山濯濯"},
+ "L04-9":{t:"P",s:"花「梗」中空",a:"ㄍㄥˇ",d:["ㄍㄥˋ","ㄍㄜˇ","ㄎㄥˇ"],f:"花梗中空"},
+ "L04-10":{t:"P",s:"可愛者甚「蕃」",a:"ㄈㄢˊ",d:["ㄈㄢˇ","ㄅㄢˊ","ㄆㄢˊ"],f:"可愛者甚蕃"},
+ "L05-1":{t:"Z",s:"情感真「ㄓˋ」",a:"摯",d:["質","緻","稚"],f:"情感真摯"},
+ "L05-2":{t:"Z",s:"步「ㄌㄩˇ」蹣跚",a:"履",d:["旅","屢","鋁"],f:"步履蹣跚"},
+ "L05-3":{t:"Z",s:"和「ㄞˇ」可親",a:"藹",d:["矮","靄","曖"],f:"和藹可親"},
+ "L05-4":{t:"Z",s:"縫「ㄒㄧˋ」",a:"隙",d:["細","係","戲"],f:"縫隙"},
+ "L05-5":{t:"Z",s:"「ㄑㄧㄣ」佩仰慕",a:"欽",d:["親","侵","衾"],f:"欽佩仰慕"},
+ "L05-6":{t:"P",s:"「錙」銖必較",a:"ㄗ",d:["ㄓ","ㄘ","ㄙ"],f:"錙銖必較"},
+ "L05-7":{t:"P",s:"編「纂」",a:"ㄗㄨㄢˇ",d:["ㄗㄨㄢˋ","ㄘㄨㄢˇ","ㄓㄨㄢˇ"],f:"編纂"},
+ "L05-8":{t:"P",s:"「撇」開不談",a:"ㄆㄧㄝ",d:["ㄅㄧㄝ","ㄅㄧㄝˇ","ㄆㄧㄠ"],f:"撇開不談"},
+ "L05-9":{t:"P",s:"甘「迺」迪",a:"ㄋㄞˇ",d:["ㄋㄞˋ","ㄌㄞˇ","ㄋㄟˇ"],f:"甘迺迪"},
+ "L05-10":{t:"P",s:"入不「敷」出",a:"ㄈㄨ",d:["ㄈㄨˊ","ㄈㄨˇ","ㄆㄨ"],f:"入不敷出"},
+ "L06-1":{t:"P",s:"吱吱「喳」喳",a:"ㄓㄚ",d:["ㄗㄚ","ㄓㄚˊ","ㄓㄚˇ"],f:"吱吱喳喳"},
+ "L06-2":{t:"P",s:"「搏」扶搖而直上",a:"ㄅㄛˊ",d:["ㄆㄛˊ","ㄅㄛˋ","ㄅㄛˇ"],f:"搏扶搖而直上"},
+ "L06-3":{t:"P",s:"乾「癟」",a:"ㄅㄧㄝˇ",d:["ㄅㄧㄝˊ","ㄆㄧㄝˇ","ㄅㄧㄝ"],f:"乾癟"},
+ "L06-4":{t:"P",s:"羽「翮」",a:"ㄍㄜˊ",d:["ㄍㄜˋ","ㄍㄜˇ","ㄎㄜˊ"],f:"羽翮"},
+ "L06-5":{t:"P",s:"「柵」欄",a:"ㄓㄚˋ",d:["ㄓㄚˊ","ㄔㄚˋ","ㄗㄚˋ"],f:"柵欄"},
+ "L06-6":{t:"Z",s:"一代「ㄒㄧㄠ」雄",a:"梟",d:["宵","蕭","逍"],f:"一代梟雄"},
+ "L06-7":{t:"Z",s:"窗「ㄌㄧㄥˊ」",a:"櫺",d:["玲","零","菱"],f:"窗櫺"},
+ "L06-8":{t:"Z",s:"迎風搖「ㄧˋ」",a:"曳",d:["抑","翼","異"],f:"迎風搖曳"},
+ "L06-9":{t:"Z",s:"「ㄑㄧㄠˊ」首盼望",a:"翹",d:["橋","僑","瞧"],f:"翹首盼望"},
+ "L06-10":{t:"P",s:"「蜷」伏",a:"ㄑㄩㄢˊ",d:["ㄑㄩㄢˇ","ㄐㄩㄢˋ","ㄑㄧㄢˊ"],f:"蜷伏"},
+ "SS-1":{t:"Z",s:"衣「ㄐㄧㄣ」",a:"襟",d:["巾","筋","斤"],f:"衣襟"},
+ "SS-2":{t:"Z",s:"阻「ㄞˋ」",a:"礙",d:["愛","艾","隘"],f:"阻礙"},
+ "SS-3":{t:"P",s:"「窘」態",a:"ㄐㄩㄥˇ",d:["ㄐㄩㄥˋ","ㄐㄧㄥˇ","ㄑㄩㄥˇ"],f:"窘態"},
+ "SS-4":{t:"Z",s:"堆「ㄉㄧㄝˊ」",a:"疊",d:["蝶","碟","迭"],f:"堆疊"},
+ "SS-5":{t:"Z",s:"門「ㄎㄢˇ」",a:"檻",d:["砍","坎","侃"],f:"門檻"},
+ "SS-6":{t:"Z",s:"「ㄆㄢ」登",a:"攀",d:["潘","盤","叛"],f:"攀登"},
+ "SS-7":{t:"P",s:"三角「錐」",a:"ㄓㄨㄟ",d:["ㄓㄨㄟˊ","ㄔㄨㄟ","ㄗㄨㄟ"],f:"三角錐"},
+ "SS-8":{t:"P",s:"「豎」立",a:"ㄕㄨˋ",d:["ㄕㄨˇ","ㄙㄨˋ","ㄔㄨˋ"],f:"豎立"},
+ "SS-9":{t:"Z",s:"西裝革「ㄌㄩˇ」",a:"履",d:["旅","屢","侶"],f:"西裝革履"},
+ "SS-10":{t:"P",s:"手「肘」",a:"ㄓㄡˇ",d:["ㄓㄡˋ","ㄔㄡˇ","ㄗㄡˇ"],f:"手肘"}
+};
+// 每一格（slot）有 [原題, 類似題]
+var ZSLOTS = [];
+(function(){
+  var P = {L04:[[1,3],[2,4],[6,9],[7,8],[5,10]], L05:[[1,3],[2,4],[6,9],[7,8],[5,10]], L06:[[1,2],[3,4],[5,10],[6,9],[7,8]], SS:[[1,2],[4,5],[6,9],[3,7],[8,10]]};
+  ["L04","L05","L06","SS"].forEach(function(l){ P[l].forEach(function(p){ ZSLOTS.push([l+"-"+p[0], l+"-"+p[1]]); }); });
+})();
+
+// 配合題（每回 5 題；第 n 次考試輪流用不同課的題組）
+var MSETS = [
+ {name:"第四課",opts:[["罄竹難書","比喻罪狀極多，列舉不完。"],["蕙質蘭心","比喻女子芳潔的心地、高雅的品德。"],["舌粲蓮花","形容口才好。"],["步步蓮花","形容女子走路清雅美妙的姿態曼妙。"],["藕斷絲連","比喻表面關係斷絕，實際仍有牽連。多指男女間情意未絕。"],["蓮開並蒂","祝人好事成雙或夫妻恩愛的吉祥語。"]],
+  items:[["那位模特兒走秀時，腳步輕盈，【　】。",3],["這個十惡不赦的大壞蛋，犯下的罪行【　】。",0],["她不但外表清秀，而且【　】，深受眾人喜愛。",1],["兒子結婚，喜宴會場掛上寫著【　】的大紅布幔。",5],["主持人妙語如珠，【　】，獲得觀眾的一致好評。",2]]},
+ {name:"第五課",opts:[["稍縱即逝","形容時間或機會很容易錯失。"],["日月如梭","形容時光消逝迅速。"],["光陰荏苒","指時間漸漸過去。"],["焚膏繼晷","形容夜以繼日地勤讀不怠。"],["時不我與","比喻錯失時機，後悔莫及。"],["白駒過隙","比喻時間過得很快。"],["一寸光陰一寸金","比喻時間的寶貴。"]],
+  items:[["青春的腳步匆匆，一不注意便【　】，吾輩學人應好好把握時間，進德修業。",0],["前賢讀書相當刻苦，如唐代著名的學者韓愈，每日讀書【　】，從不浪費任何時間。",3],["項羽被圍垓下，四面楚歌，逃至烏江邊，心中生起【　】的強烈無力感。",4],["古人嘗言：「【　】，寸金難買寸光陰」，用以警醒後人，切勿浪費每分每秒。",6],["光陰似【　】，一轉眼弟弟已要大學畢業，準備步入社會。",5]]},
+ {name:"第六課",opts:[["鴉雀無聲","形容非常寂靜。"],["鳳毛麟角","比喻稀罕珍貴的人、物。"],["鴻鵠之志","比喻志向遠大。"],["鳩占鵲巢","比喻以霸道強橫的方式坐享別人的成果。"],["趨之若鶩","形容爭相趨附。"],["沉魚落雁","形容女子的容貌美麗。"]],
+  items:[["他懷著【　】來到異鄉，為的就是要開創一番事業。",2],["她的容貌傾國傾城、【　】，絕對有資格被稱為絕世美女。",5],["只要百貨公司舉辦換季折扣大拍賣，顧客便【　】，深怕晚一步就搶不到超值的商品。",4],["每到深夜時刻，這條街上只剩車子偶爾呼嘯而過，之後就變得【　】。",0],["像他這麼大公無私的人，在現代社會上已經是【　】，難得一見了。",1]]},
+ {name:"自學選文二",opts:[["千里迢迢","形容路途遙遠。"],["大開眼界","大大地增長見識。"],["跋山涉水","形容走長遠路途的艱苦。"],["風塵僕僕","形容奔波忙碌，旅途勞累。"],["人山人海","形容聚集的人非常多。"],["流連忘返","徘徊、留戀而不忍離去。"]],
+  items:[["汶汶初到京都，因風景太美，她【　】，差點錯過末班車。",5],["為了看極光，他不惜從臺灣【　】地飛到芬蘭追夢。",0],["初次到義大利，他看到羅馬競技場的遺跡，感到【　】。",1],["春節去九份老街，狹窄街道【　】，擠得水洩不通呢！",4],["連續健行兩天，大家一路【　】，全都累壞了。",2]]}
+];
+
+// ================= 工具 =================
+var LET = "ABCDEFG";
+function ge(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function nl(s){return esc(s).replace(/\n/g,"<br>");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function seq(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a;}
+function other(v){return v==="a"?"b":"a";}
+function hlStem(s){return esc(s).replace(/「([^」]*)」/g,'<span class="hl">「$1」</span>');}
+
+// ================= 狀態 =================
+var st = null;      // 目前學生的資料
+var ID = {cls:"",seat:"",name:""};
+function idKey(){return "g8m2:"+ID.cls.trim()+"|"+ID.seat.trim()+"|"+ID.name.trim();}
+function save(){try{localStorage.setItem(idKey(),JSON.stringify(st));localStorage.setItem("g8m2_last",JSON.stringify(ID));}catch(e){}}
+function loadState(){
+  var s=null;try{var t=localStorage.getItem(idKey());if(t)s=JSON.parse(t);}catch(e){}
+  return s||{attempts:[],cur:null,phase:"start",fixed:{},tried:{},sent:{}};
+}
+
+// ================= 出題 =================
+function defOf(it){
+  if(it.p==="Z"){var w=ZW[ZSLOTS[it.slot][it.v==="a"?0:1]];return {w:w,opts:[w.a].concat(w.d),ans:0};}
+  var q=QB[it.slot][it.v==="a"?0:1];return {q:q,opts:q.opts,ans:q.ans};
+}
+function findPrev(prev,p,slot){if(!prev)return null;for(var i=0;i<prev.items.length;i++){var it=prev.items[i];if(it.p===p&&it.slot===slot)return it;}return null;}
+function pickV(pi){if(!pi)return "a";if(pi.ok!==true)return other(pi.v);return Math.random()<CFG.TWIN_RATE?other(pi.v):pi.v;}
+function genAttempt(n,prev){
+  var first=!prev,zs=[],qs=[];
+  ZSLOTS.forEach(function(_,s){zs.push({p:"Z",slot:s,v:pickV(findPrev(prev,"Z",s)),ord:first?seq(4):shuffle(seq(4))});});
+  QB.forEach(function(_,s){qs.push({p:"Q",slot:s,v:pickV(findPrev(prev,"Q",s)),ord:first?seq(4):shuffle(seq(4))});});
+  if(!first){zs=shuffle(zs);qs=shuffle(qs);}
+  var si=(n-1)%MSETS.length,set=MSETS[si];
+  var m={p:"M",set:si,sord:first?seq(set.items.length):shuffle(seq(set.items.length)),oord:first?seq(set.opts.length):shuffle(seq(set.opts.length))};
+  var items=zs.concat([m]).concat(qs);
+  return {n:n,items:items,ans:items.map(function(it){return it.p==="M"?[null,null,null,null,null]:null;}),i:0,t0:Date.now()};
+}
+
+// ================= 批改 =================
+function mapExp(exp,ord){
+  if(!exp)return "";
+  return exp.replace(/\(([A-D])\)/g,function(_,L){var o="ABCD".indexOf(L);var d=ord.indexOf(o);return "("+"ABCD"[d]+")";});
+}
+function grade(att){
+  var z=0,m=0,q=0,right=[],wrong=[],wl=[];
+  att.items.forEach(function(it,i){
+    var a=att.ans[i];
+    if(it.p==="M"){
+      var set=MSETS[it.set];it.oks=[];
+      it.sord.forEach(function(si,k){
+        var corrDisp=it.oord.indexOf(set.items[si][1]);var ok=(a[k]===corrDisp);it.oks.push(ok);
+        var lab="配:"+set.opts[set.items[si][1]][0];
+        if(ok){m+=CFG.PTS.M;right.push(lab);}else{wl.push(lab);wrong.push({id:i+"."+k,i:i,k:k});}
+      });
+    }else{
+      var d=defOf(it),corr=it.ord.indexOf(d.ans),ok=(a===corr);it.ok=ok;
+      var lab=it.p==="Z"?"注:"+d.w.f:"選:"+d.q.lab;
+      if(ok){if(it.p==="Z")z+=CFG.PTS.Z;else q+=CFG.PTS.Q;right.push(lab);}
+      else{wl.push(lab);wrong.push({id:String(i),i:i});}
+    }
+  });
+  att.z=z;att.m=m;att.q=q;att.total=z+m+q;att.right=right;att.w=wl;att.wrong=wrong;
+  return att;
+}
+function maxPts(){return ZSLOTS.length*CFG.PTS.Z+MSETS[0].items.length*CFG.PTS.M+QB.length*CFG.PTS.Q;}
+
+// ================= 成績代碼／送出 =================
+function record(att){
+  return {v:1,cls:ID.cls.trim(),seat:ID.seat.trim(),name:ID.name.trim(),n:att.n,ts:new Date(att.ts).toISOString(),sec:att.sec,total:att.total,z:att.z,m:att.m,q:att.q,max:maxPts(),r:att.right,w:att.w};
+}
+function toCode(rec){return "CH8-"+btoa(unescape(encodeURIComponent(JSON.stringify(rec))));}
+function sendCloud(att){
+  if(!CFG.CLOUD_URL){return;}
+  var key=String(att.n);
+  try{
+    fetch(CFG.CLOUD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(record(att))})
+      .then(function(){st.sent[key]="sent";save();var e=ge("cloudst");if(e)e.textContent="☁️ 已傳送到老師的後台（若老師說沒收到，請用下方成績代碼）。";})
+      .catch(function(){st.sent[key]="fail";save();var e=ge("cloudst");if(e)e.textContent="⚠️ 目前無法傳送，請改用下方成績代碼交給老師。";});
+  }catch(e){}
+}
+
+// ================= 畫面：開始 =================
+function setHead(){ge("ttl").textContent="📝 "+CFG.TITLE;ge("sub").textContent="範圍："+CFG.RANGE;document.title=CFG.TITLE;}
+function viewStart(){
+  var h='<div class="card"><h2>考試說明</h2><table><tbody>'+
+   '<tr><td>一、國字注音</td><td class="n">'+ZSLOTS.length+' 題 × '+CFG.PTS.Z+' 分</td></tr>'+
+   '<tr><td>二、配合題</td><td class="n">'+MSETS[0].items.length+' 題 × '+CFG.PTS.M+' 分</td></tr>'+
+   '<tr><td>三、選擇題</td><td class="n">'+QB.length+' 題 × '+CFG.PTS.Q+' 分</td></tr>'+
+   '<tr><th>滿分</th><th class="n">'+maxPts()+' 分</th></tr></tbody></table>'+
+   '<p class="note">交卷後會看到成績、答錯的題目。把答錯的題目訂正完，就可以「再考一次」：題目順序會改變，也會出現類似題。</p></div>';
+  h+='<div class="card"><h2>請先填寫資料</h2>'+
+   '<div class="field"><label for="i_cls">班級</label><input id="i_cls" class="s" autocomplete="off"></div>'+
+   '<div class="field"><label for="i_seat">座號</label><input id="i_seat" class="s" autocomplete="off"></div>'+
+   '<div class="field"><label for="i_name">姓名</label><input id="i_name" autocomplete="off"></div>'+
+   '<div class="row" style="margin-top:8px"><button class="btn pri" id="b_go">開始考試</button><span class="note" id="gomsg"></span></div></div>';
+  h+='<p style="text-align:center"><a href="'+CFG.TEACHER_URL+'" target="_blank" rel="noopener" class="note">👩‍🏫 教師後台</a></p>';
+  ge("app").innerHTML=h;
+  ge("i_cls").value=ID.cls;ge("i_seat").value=ID.seat;ge("i_name").value=ID.name;
+  ge("b_go").onclick=function(){
+    ID={cls:ge("i_cls").value,seat:ge("i_seat").value,name:ge("i_name").value};
+    if(!ID.cls.trim()||!ID.seat.trim()||!ID.name.trim()){ge("gomsg").textContent="班級、座號、姓名都要填喔！";return;}
+    st=loadState();
+    if(st.phase==="exam"&&st.cur){viewExam();return;}
+    if(st.phase==="result"&&st.attempts.length){viewResult();return;}
+    startAttempt();
+  };
+  window.scrollTo(0,0);
+}
+function startAttempt(){
+  var prev=st.attempts.length?st.attempts[st.attempts.length-1]:null;
+  st.cur=genAttempt(st.attempts.length+1,prev);st.phase="exam";st.fixed={};st.tried={};save();viewExam();
+}
+
+// ================= 畫面：考試 =================
+var confirming=false;
+function answered(att,i){var a=att.ans[i];if(att.items[i].p==="M")return a.every(function(x){return x!==null;});return a!==null;}
+function partName(it){return it.p==="Z"?"一、國字注音":it.p==="M"?"二、配合題":"三、選擇題";}
+function viewExam(){
+  var att=st.cur,it=att.items[att.i],h="";
+  var done=att.items.filter(function(_,i){return answered(att,i);}).length;
+  h+='<div class="row sp" style="margin-top:10px"><span class="tag">第 '+att.n+' 次考試・'+esc(ID.name)+'</span><span class="note">已作答 '+done+' / '+att.items.length+'</span></div>';
+  h+='<div class="card">';
+  if(it.p==="M")h+=examM(att,it);else h+=examQ(att,it);
+  h+='<div class="nav"><button class="btn" id="b_prev"'+(att.i===0?" disabled":"")+'>← 上一題</button>'+
+     (att.i<att.items.length-1?'<button class="btn pri" id="b_next">下一題 →</button>':'<button class="btn pri" id="b_sub">交卷 ✅</button>')+'</div></div>';
+  h+='<div class="card"><b>題目一覽</b>（藍色＝已作答）<div class="jump">';
+  var last="";
+  att.items.forEach(function(x,i){
+    var pn=partName(x);if(pn!==last){h+='<div class="sep">'+pn+'</div>';last=pn;}
+    var no=x.p==="Z"?i+1:x.p==="M"?"配":i-ZSLOTS.length;
+    h+='<button class="'+(answered(att,i)?"a ":"")+(i===att.i?"cur":"")+'" data-j="'+i+'" aria-label="第'+(i+1)+'個畫面">'+no+'</button>';
+  });
+  h+='</div><div class="row" style="margin-top:10px"><button class="btn pri" id="b_sub2">交卷</button></div></div>';
+  if(confirming){
+    var un=[];att.items.forEach(function(x,i){if(!answered(att,i))un.push(x.p==="Z"?"注音"+(i+1):x.p==="M"?"配合題":"選擇"+(i-ZSLOTS.length));});
+    h+='<div class="card" style="border-color:#e8b865" id="cfm"><h2>要交卷了嗎？</h2>'+(un.length?'<p>還有 <b>'+un.length+'</b> 題沒作答：'+esc(un.join("、"))+'</p>':'<p>每題都作答了，很棒！</p>')+
+       '<div class="row"><button class="btn" id="b_back">回去檢查</button><button class="btn pri" id="b_ok">確定交卷</button></div></div>';
+  }
+  ge("app").innerHTML=h;
+  bindExam(att);
+  if(confirming){var c=ge("cfm");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center"});}
+}
+function examQ(att,it){
+  var d=defOf(it),i=att.i,a=att.ans[i],h="",no=it.p==="Z"?i+1:i-ZSLOTS.length;
+  h+='<div class="row sp"><span class="tag">'+partName(it)+'</span><span class="note">第 '+no+' 題・'+CFG.PTS[it.p]+' 分</span></div>';
+  if(it.p==="Z"){
+    h+='<div class="ins">'+(d.w.t==="Z"?"請選出「 」中注音所對應的國字：":"請選出「 」中國字的正確注音：")+'</div><div class="zs">'+hlStem(d.w.s)+'</div>';
+  }else{
+    var q=d.q;
+    if(q.passage){var p=PASS[q.passage];h+='<div class="pass" tabindex="0"><div class="pt">'+esc(p.title)+'</div>'+nl(p.text)+'<div class="src">'+esc(p.src)+'</div></div>';}
+    if(q.box)h+='<div class="box">'+nl(q.box)+'</div>';
+    h+='<div class="stem">'+nl(q.q)+'</div>';
+  }
+  h+='<div class="opts'+(it.p==="Z"?" two":"")+'">';
+  it.ord.forEach(function(o,j){
+    var txt=d.opts[o];
+    h+='<button class="opt'+(a===j?" sel":"")+'" data-k="'+j+'"><span class="L">'+LET[j]+'</span><span class="T">'+nl(txt)+'</span></button>';
+  });
+  h+='</div><div class="row"><button class="btn sm" id="b_say">🔊 朗讀</button>'+(a!==null?'<button class="btn sm" id="b_clr">清除作答</button>':'')+'</div>';
+  return h;
+}
+function examM(att,it){
+  var set=MSETS[it.set],a=att.ans[att.i],h="";
+  h+='<div class="row sp"><span class="tag">二、配合題</span><span class="note">共 '+set.items.length+' 題・每題 '+CFG.PTS.M+' 分</span></div>';
+  h+='<div class="ins">請根據題意，從下面選出適當的成語，按代號填入【　】中。每個成語只能用一次。</div><div class="bank">';
+  it.oord.forEach(function(o,j){h+='<div><b>('+LET[j]+')</b> '+esc(set.opts[o][0])+'</div>';});
+  h+='</div>';
+  it.sord.forEach(function(si,k){
+    var s=set.items[si][0],chosen=a[k];
+    var shown=chosen===null?"　　":esc(set.opts[it.oord[chosen]][0]);
+    var parts=esc(s).split("【　】");
+    h+='<div class="msent"><div class="stem">'+(k+1)+'. '+parts[0]+'<span class="blank">'+shown+'</span>'+(parts[1]||"")+'</div><div class="chips">';
+    it.oord.forEach(function(o,j){
+      var used=a.indexOf(j)>=0&&a[k]!==j;
+      h+='<button class="chip'+(a[k]===j?" sel":"")+(used?" used":"")+'" data-m="'+k+'" data-c="'+j+'" aria-label="選'+LET[j]+'">'+LET[j]+'</button>';
+    });
+    h+='</div></div>';
+  });
+  return h;
+}
+function bindExam(att){
+  var it=att.items[att.i];
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){att.ans[att.i]=+b.getAttribute("data-k");save();viewExam();};});
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){
+    var k=+b.getAttribute("data-m"),c=+b.getAttribute("data-c"),a=att.ans[att.i];
+    if(a[k]===c){a[k]=null;}else{for(var x=0;x<a.length;x++)if(a[x]===c)a[x]=null;a[k]=c;}
+    save();viewExam();};});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-j]"),function(b){b.onclick=function(){att.i=+b.getAttribute("data-j");confirming=false;save();viewExam();window.scrollTo(0,0);};});
+  if(ge("b_prev"))ge("b_prev").onclick=function(){att.i--;save();viewExam();window.scrollTo(0,0);};
+  if(ge("b_next"))ge("b_next").onclick=function(){att.i++;save();viewExam();window.scrollTo(0,0);};
+  if(ge("b_clr"))ge("b_clr").onclick=function(){att.ans[att.i]=null;save();viewExam();};
+  if(ge("b_say"))ge("b_say").onclick=function(){say(it);};
+  var ask=function(){confirming=true;viewExam();};
+  if(ge("b_sub"))ge("b_sub").onclick=ask;if(ge("b_sub2"))ge("b_sub2").onclick=ask;
+  if(ge("b_back"))ge("b_back").onclick=function(){confirming=false;viewExam();};
+  if(ge("b_ok"))ge("b_ok").onclick=submit;
+}
+function say(it){
+  try{
+    if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var d=defOf(it),t=[];
+    if(it.p==="Z"){t.push((d.w.t==="Z"?"請選出注音所對應的國字。":"請選出國字的正確注音。")+d.w.s.replace(/[「」]/g,""));}
+    else{if(d.q.passage)t.push(PASS[d.q.passage].text);if(d.q.box)t.push(d.q.box);t.push(d.q.q);}
+    it.ord.forEach(function(o,j){t.push("選項"+LET[j]+"，"+d.opts[o]);});
+    var u=new SpeechSynthesisUtterance(t.join("。 ").replace(/＿+|□+/g,"空格"));u.lang="zh-TW";u.rate=0.9;window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+// ================= 交卷與結果 =================
+function submit(){
+  var att=st.cur;confirming=false;
+  att.ts=Date.now();att.sec=Math.round((att.ts-att.t0)/1000);
+  grade(att);
+  st.attempts.push(att);st.cur=null;st.phase="result";st.fixed={};st.tried={};save();
+  sendCloud(att);viewResult();
+}
+function viewResult(keep){
+  var att=st.attempts[st.attempts.length-1],max=maxPts(),h="";
+  h+='<div class="card"><div class="row sp"><span class="tag">第 '+att.n+' 次成績・'+esc(ID.cls)+'班 '+esc(ID.seat)+'號 '+esc(ID.name)+'</span></div>'+
+     '<div class="big">'+att.total+' <span style="font-size:24px">/ '+max+' 分</span></div>'+
+     '<table style="margin-top:8px"><tbody><tr><td>一、國字注音</td><td class="n">'+att.z+' / '+ZSLOTS.length*CFG.PTS.Z+'</td></tr>'+
+     '<tr><td>二、配合題</td><td class="n">'+att.m+' / '+MSETS[0].items.length*CFG.PTS.M+'</td></tr>'+
+     '<tr><td>三、選擇題</td><td class="n">'+att.q+' / '+QB.length*CFG.PTS.Q+'</td></tr></tbody></table>';
+  if(st.attempts.length>1){
+    h+='<h3>每次成績</h3><table><tbody>'+st.attempts.map(function(a){return '<tr><td>第 '+a.n+' 次</td><td class="n">'+a.total+' 分</td></tr>';}).join("")+'</tbody></table>';
+    var diff=att.total-st.attempts[0].total;h+='<p>和第 1 次比：<b>'+(diff>0?"進步 "+diff+" 分 🎉":diff===0?"一樣":"少 "+(-diff)+" 分")+'</b></p>';
+  }
+  h+='</div>';
+  // 成績代碼
+  var code=toCode(record(att));
+  h+='<div class="card"><h2>交給老師</h2><div class="fb ok" id="cloudst">'+(CFG.CLOUD_URL?(st.sent[att.n]==="sent"?"☁️ 已傳送到老師的後台（若老師說沒收到，請用下方成績代碼）。":"☁️ 傳送中…"):"請複製下方「成績代碼」，貼到 Google Classroom 交給老師。")+'</div>'+
+     '<textarea id="codebox" readonly>'+esc(code)+'</textarea><div class="row" style="margin-top:6px"><button class="btn pri" id="b_copy">📋 複製成績代碼</button><span class="note" id="copied"></span></div></div>';
+  // 訂正
+  var nw=att.wrong.length,nf=att.wrong.filter(function(w){return st.fixed[w.id];}).length;
+  h+='<div class="card"><h2>訂正</h2>';
+  if(!nw)h+='<p>全部答對，太厲害了！🎉</p>';
+  else{
+    h+='<p>答錯 <b>'+nw+'</b> 題，已訂正 <b>'+nf+'</b> 題。請把正確的選項點出來，看看解析再繼續。</p>';
+    att.wrong.forEach(function(w){h+=fixCard(att,w);});
+  }
+  h+='<div class="row" style="margin-top:12px"><button class="btn pri" id="b_retake"'+(nf<nw?" disabled":"")+'>🔁 再考一次</button><span class="note">'+(nf<nw?"把答錯的題目都訂正完才能再考。":"再考時，題目順序會改變，也會出現類似題。")+'</span></div></div>';
+  ge("app").innerHTML=h;
+  ge("b_copy").onclick=function(){
+    var ta=ge("codebox"),done=function(ok){ge("copied").textContent=ok?"✅ 已複製！":"請在文字框裡全選、複製";};
+    var fb=function(){try{ta.focus();ta.select();done(document.execCommand("copy"));}catch(e){done(false);}};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){done(true);},fb);else fb();}catch(e){fb();}
+  };
+  ge("b_retake").onclick=startAttempt;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fx]"),function(b){b.onclick=function(){fixPick(b.getAttribute("data-fx"),+b.getAttribute("data-fk"));};});
+  if(!keep)window.scrollTo(0,0);
+}
+function fixCard(att,w){
+  var it=att.items[w.i],done=!!st.fixed[w.id],tried=st.tried[w.id]||[],h='<div class="fixc'+(done?" done":"")+'">';
+  if(it.p==="M"){
+    var set=MSETS[it.set],si=it.sord[w.k],item=set.items[si],corrDisp=it.oord.indexOf(item[1]);
+    h+='<div class="stem">配合題：'+esc(item[0]).replace("【　】",'<span class="blank">'+(done?esc(set.opts[item[1]][0]):"　　")+'</span>')+'</div><div class="opts two">';
+    it.oord.forEach(function(o,j){
+      var cls="opt";if(done&&j===corrDisp)cls+=" right";else if(tried.indexOf(j)>=0)cls+=" tried";
+      h+='<button class="'+cls+'"'+(done||tried.indexOf(j)>=0?" disabled":"")+' data-fx="'+w.id+'" data-fk="'+j+'"><span class="L">'+LET[j]+'</span><span class="T">'+esc(set.opts[o][0])+'</span></button>';
+    });
+    h+='</div>';
+    if(done)h+='<div class="fb ok">✅ 「'+esc(set.opts[item[1]][0])+'」：'+esc(set.opts[item[1]][1])+'</div>';
+    else if(tried.length)h+='<div class="fb warn">再想想看，看看每個成語的意思。</div>';
+  }else{
+    var d=defOf(it),corr=it.ord.indexOf(d.ans);
+    if(it.p==="Z")h+='<div class="ins">'+(d.w.t==="Z"?"請選出「 」中注音所對應的國字：":"請選出「 」中國字的正確注音：")+'</div><div class="zs" style="font-size:26px">'+hlStem(d.w.s)+'</div>';
+    else{var q=d.q;if(q.passage)h+='<div class="note">（閱讀題組：'+esc(PASS[q.passage].title)+'）</div>';if(q.box)h+='<div class="box">'+nl(q.box)+'</div>';h+='<div class="stem">'+nl(q.q)+'</div>';}
+    h+='<div class="opts'+(it.p==="Z"?" two":"")+'">';
+    it.ord.forEach(function(o,j){
+      var cls="opt";if(done&&j===corr)cls+=" right";else if(tried.indexOf(j)>=0)cls+=" tried";
+      h+='<button class="'+cls+'"'+(done||tried.indexOf(j)>=0?" disabled":"")+' data-fx="'+w.id+'" data-fk="'+j+'"><span class="L">'+LET[j]+'</span><span class="T">'+nl(d.opts[o])+'</span></button>';
+    });
+    h+='</div>';
+    if(done){
+      h+='<div class="fb ok">✅ 正確答案：'+(it.p==="Z"?esc(d.w.f)+'（'+esc(d.w.a)+'）':'('+LET[corr]+')');
+      if(it.p==="Q"&&d.q.exp)h+='<div class="exp"><b>試卷解析：</b>'+esc(mapExp(d.q.exp,it.ord))+'</div>';
+      h+='</div>';
+    }else if(tried.length)h+='<div class="fb warn">再想想看，把題目再讀一次。</div>';
+  }
+  return h+'</div>';
+}
+function fixPick(id,k){
+  var att=st.attempts[st.attempts.length-1],w=null;att.wrong.forEach(function(x){if(x.id===id)w=x;});if(!w)return;
+  var it=att.items[w.i],corr;
+  if(it.p==="M"){var set=MSETS[it.set];corr=it.oord.indexOf(set.items[it.sord[w.k]][1]);}else corr=it.ord.indexOf(defOf(it).ans);
+  if(k===corr)st.fixed[id]=true;else{(st.tried[id]=st.tried[id]||[]).push(k);}
+  var y=window.pageYOffset;save();viewResult(true);window.scrollTo(0,y);
+}
+
+// ================= 啟動 =================
+setHead();
+try{var last=JSON.parse(localStorage.getItem("g8m2_last")||"null");if(last)ID=last;}catch(e){}
+var homeArm=null;
+function goHome(){
+  if(st&&st.phase==="exam"&&st.cur){st.cur=null;st.phase=st.attempts.length?"result":"start";st.fixed={};st.tried={};save();}
+  else if(st&&st.phase==="result"){st.fixed={};st.tried={};save();}
+  viewStart();window.scrollTo(0,0);
+}
+ge("b_home").onclick=function(){
+  var b=ge("b_home");
+  var working=st&&((st.phase==="exam"&&st.cur)||(st.phase==="result"&&Object.keys(st.fixed||{}).length));
+  if(!working){goHome();return;}
+  if(homeArm){clearTimeout(homeArm);homeArm=null;b.textContent="🏠 回首頁";goHome();return;}
+  b.textContent="⚠️ 再按一次：清除作答";
+  homeArm=setTimeout(function(){homeArm=null;b.textContent="🏠 回首頁";},4000);
+};
+viewStart();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教師後台｜八年級國文 第二次月考</title>
+<style>
+:root{--bg:#f4f6fb;--ink:#23252e;--line:#d9deea;--accent:#3f55b8;--ok:#1f8a4c;--bad:#b4472f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:12px 14px 60px}
+h1{font-size:24px;margin:8px 0}
+h2{font-size:20px;margin:0 0 8px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+button,select,input{font:inherit}
+.btn{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;min-height:42px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:90px;font-size:14px;border:2px solid var(--line);border-radius:10px;padding:8px;word-break:break-all}
+input,select{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef1fa;position:sticky;top:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.st{cursor:pointer}tr.st:hover{background:#f3f6ff}
+.note{font-size:15px;color:#666}
+.up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
+.low{background:#fdeae5}
+.det{background:#fafbff;font-size:16px}
+.det b{color:var(--accent)}
+.scroll{overflow:auto;max-height:520px}
+.tags span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:2px;font-size:14px;background:#fff}
+.tags.bad span{border-color:#e7b3a6;background:#fff5f2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📊 教師後台｜八年級國文 第二次月考</h1>
+<div id="gate" class="card" style="display:none">
+  <h2>請輸入教師密碼</h2>
+  <div class="row"><input id="pin" type="password" autocomplete="off" aria-label="教師密碼"><button class="btn pri" id="pinbtn">進入</button><span class="note" id="pinmsg"></span></div>
+  <p class="note">這只是簡單的擋一下，不是真正的加密。請不要把這個檔案公開給學生。</p>
+</div>
+<div id="main" style="display:none">
+  <div class="card">
+    <h2>① 收集成績</h2>
+    <div class="row" id="cloudrow" style="display:none"><button class="btn pri" id="b_cloud">☁️ 從 Google 試算表載入全班成績</button><span class="note" id="cloudmsg"></span></div>
+    <p class="note" style="margin:8px 0 4px">也可以把學生交到 Classroom 的「成績代碼」（CH8- 開頭）整批貼在這裡，一行一個或用空白隔開都可以：</p>
+    <textarea id="paste" placeholder="CH8-eyJ2Ijox..."></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn pri" id="b_add">加入成績</button><span class="note" id="addmsg"></span></div>
+  </div>
+  <div class="card" id="sumcard"></div>
+  <div class="card"><div class="row"><h2 style="margin:0">② 學生成績</h2><label>班級 <select id="clsf"></select></label><button class="btn" id="b_tsv">📋 複製成績表（可貼到試算表）</button><span class="note" id="tsvmsg"></span></div>
+    <p class="note">點一下學生可以看每次考試答錯的題目。</p>
+    <div class="scroll"><table id="tbl"></table></div></div>
+  <div class="card"><h2>③ 第 1 次考試答錯最多的題目</h2><p class="note">「類似題」的版本會分開統計；只列出至少有 1 人答錯的題目。</p><div class="scroll"><table id="items"></table></div></div>
+  <div class="card"><div class="row"><button class="btn" id="b_clear">🗑 清除這台電腦上的成績資料</button></div><p class="note">成績存在這台電腦的瀏覽器裡。清除後可重新貼代碼或從雲端載入。</p></div>
+</div>
+</div>
+<script>
+// ====== 設定 ======
+var CFG = {
+  PIN: "8888",        // 只在還沒設定 CLOUD_URL（用貼代碼）時使用；設定雲端後，密碼就是 apps_script.gs 的 TOKEN
+  CLOUD_URL: "https://script.google.com/macros/s/AKfycbz20LHV9kWZuI1eVs6mn0xSnUQ1fxR9AupCrHfo0wTbzZ4MQEeKw8oMZWvZK-yvLwo6-g/exec"      // 與學生頁（exam.html）相同的 Google Apps Script 網址（結尾 /exec）
+};
+var KEY = "g8m2_teacher_v1", DB = {};
+function ge(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){DB={};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function rk(r){return [r.cls,r.seat,r.name,r.n,r.ts].join("|");}
+function sk(r){return [r.cls,r.seat,r.name].join("|");}
+function decode(tok){try{return JSON.parse(decodeURIComponent(escape(atob(tok.replace(/^CH8-/,"")))));}catch(e){return null;}}
+function okRec(r){return r&&r.v===1&&typeof r.total==="number"&&r.name!==undefined&&r.n;}
+function addRecs(list){var add=0,dup=0;list.forEach(function(r){if(!okRec(r))return;var k=rk(r);if(DB[k])dup++;else{DB[k]=r;add++;}});save();return {add:add,dup:dup};}
+
+var TOKEN="";
+function cloudUrl(){return CFG.CLOUD_URL+"?token="+encodeURIComponent(TOKEN);}
+function gate(){
+  var pass=function(){ge("gate").style.display="none";ge("main").style.display="block";init();if(CFG.CLOUD_URL)ge("b_cloud").click();};
+  var ok=false;try{TOKEN=sessionStorage.getItem("g8m2_ok_t")||"";ok=sessionStorage.getItem("g8m2_ok")==="1";}catch(e){}
+  if(ok){pass();return;}
+  ge("gate").style.display="block";
+  var go=function(){
+    var v=ge("pin").value,msg=ge("pinmsg");
+    if(!CFG.CLOUD_URL){ if(v===CFG.PIN){try{sessionStorage.setItem("g8m2_ok","1");}catch(e){}pass();}else msg.textContent="密碼不對喔"; return; }
+    msg.textContent="確認中…";TOKEN=v;
+    fetch(cloudUrl()).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.ok){try{sessionStorage.setItem("g8m2_ok","1");sessionStorage.setItem("g8m2_ok_t",v);}catch(e){}pass();}
+      else msg.textContent="密碼不對喔";
+    }).catch(function(){msg.textContent="連不上雲端，請檢查 CLOUD_URL 或網路。";});
+  };
+  ge("pinbtn").onclick=go;
+  ge("pin").onkeydown=function(e){if(e.key==="Enter")go();};
+}
+function init(){
+  load();
+  if(CFG.CLOUD_URL){ge("cloudrow").style.display="flex";}
+  ge("b_cloud").onclick=function(){
+    ge("cloudmsg").textContent="載入中…";
+    fetch(cloudUrl()).then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.ok){ge("cloudmsg").textContent="載入失敗：密碼（TOKEN）可能不對。";return;}
+      var list=(j.rows||[]).map(function(x){try{return typeof x==="string"?JSON.parse(x):x;}catch(e){return null;}}).filter(Boolean);
+      var res=addRecs(list);ge("cloudmsg").textContent="完成：新增 "+res.add+" 筆，重複 "+res.dup+" 筆。";render();
+    }).catch(function(){ge("cloudmsg").textContent="載入失敗，請檢查網址或改用貼上成績代碼。";});
+  };
+  ge("b_add").onclick=function(){
+    var toks=ge("paste").value.split(/\s+/).filter(function(t){return t.indexOf("CH8-")===0;});
+    var recs=[],bad=0;toks.forEach(function(t){var r=decode(t);if(r)recs.push(r);else bad++;});
+    var res=addRecs(recs);
+    ge("addmsg").textContent="新增 "+res.add+" 筆，重複 "+res.dup+" 筆"+(bad?"，無法讀取 "+bad+" 筆（代碼可能複製不完整）":"")+"。";
+    if(res.add)ge("paste").value="";render();
+  };
+  ge("clsf").onchange=render;
+  ge("b_tsv").onclick=copyTSV;
+  var armed=false;ge("b_clear").onclick=function(){if(!armed){armed=true;ge("b_clear").textContent="⚠️ 再按一次確認清除";return;}DB={};save();armed=false;ge("b_clear").textContent="🗑 清除這台電腦上的成績資料";render();};
+  render();
+}
+
+function groups(){
+  var g={};Object.keys(DB).forEach(function(k){var r=DB[k],s=sk(r);(g[s]=g[s]||{cls:r.cls,seat:r.seat,name:r.name,att:[]}).att.push(r);});
+  var arr=Object.keys(g).map(function(k){g[k].att.sort(function(a,b){return a.n-b.n;});return g[k];});
+  arr.sort(function(a,b){return a.cls.localeCompare(b.cls,"zh")||(+a.seat-+b.seat)||a.name.localeCompare(b.name,"zh");});
+  return arr;
+}
+function curClass(){return ge("clsf").value||"";}
+function render(){
+  var all=groups(),classes={};all.forEach(function(g){classes[g.cls]=1;});
+  var sel=ge("clsf"),cur=sel.value;sel.innerHTML='<option value="">全部</option>'+Object.keys(classes).sort().map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join("");sel.value=classes[cur]?cur:"";
+  var c=curClass(),gs=all.filter(function(g){return !c||g.cls===c;});
+  var nAtt=0,s1=0,sl=0,imp=0,nimp=0,max=100;
+  gs.forEach(function(g){nAtt+=g.att.length;s1+=g.att[0].total;sl+=g.att[g.att.length-1].total;if(g.att.length>1){imp+=g.att[g.att.length-1].total-g.att[0].total;nimp++;}max=g.att[0].max||max;});
+  ge("sumcard").innerHTML='<h2>總覽</h2>'+(gs.length?'<div class="row" style="gap:24px"><div>學生 <b>'+gs.length+'</b> 人</div><div>考試 <b>'+nAtt+'</b> 次</div><div>第 1 次平均 <b>'+(s1/gs.length).toFixed(1)+'</b> / '+max+'</div><div>最近一次平均 <b>'+(sl/gs.length).toFixed(1)+'</b></div><div>再考學生平均進步 <b>'+(nimp?(imp/nimp).toFixed(1):"—")+'</b> 分（'+nimp+' 人）</div></div>':'<p class="note">還沒有成績。請在上面貼上學生的成績代碼，或從雲端載入。</p>');
+  var maxN=0;gs.forEach(function(g){g.att.forEach(function(a){if(a.n>maxN)maxN=a.n;});});
+  var h='<thead><tr><th>班級</th><th class="n">座號</th><th>姓名</th>';for(var i=1;i<=maxN;i++)h+='<th class="n">第'+i+'次</th>';h+='<th class="n">進步</th></tr></thead><tbody>';
+  gs.forEach(function(g,gi){
+    h+='<tr class="st" data-g="'+gi+'"><td>'+esc(g.cls)+'</td><td class="n">'+esc(g.seat)+'</td><td>'+esc(g.name)+'</td>';
+    for(var i=1;i<=maxN;i++){var a=g.att.filter(function(x){return x.n===i;})[0];h+='<td class="n'+(a&&a.total<(a.max||100)*0.6?" low":"")+'">'+(a?a.total:"")+'</td>';}
+    var d=g.att.length>1?g.att[g.att.length-1].total-g.att[0].total:null;
+    h+='<td class="n">'+(d===null?"":'<span class="'+(d>0?"up":d<0?"down":"")+'">'+(d>0?"+":"")+d+'</span>')+'</td></tr>';
+    h+='<tr class="det" id="det'+gi+'" style="display:none"><td colspan="'+(4+maxN)+'">'+detail(g)+'</td></tr>';
+  });
+  ge("tbl").innerHTML=h+'</tbody>';
+  Array.prototype.forEach.call(document.querySelectorAll("tr.st"),function(tr){tr.onclick=function(){var d=ge("det"+tr.getAttribute("data-g"));d.style.display=d.style.display==="none"?"table-row":"none";};});
+  window._gs=gs;
+  // 題目分析：只看第1次
+  var cnt={},tot=0;
+  all.filter(function(g){return !c||g.cls===c;}).forEach(function(g){var a=g.att[0];if(!a)return;tot++;(a.w||[]).forEach(function(l){cnt[l]=(cnt[l]||0)+1;});});
+  var rows=Object.keys(cnt).map(function(l){return [l,cnt[l]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,25);
+  ge("items").innerHTML='<thead><tr><th>題目</th><th class="n">答錯</th><th class="n">錯誤率</th></tr></thead><tbody>'+(rows.length?rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="n">'+r[1]+' / '+tot+'</td><td class="n">'+Math.round(r[1]/tot*100)+'%</td></tr>';}).join(""):'<tr><td colspan="3" class="note">目前沒有資料</td></tr>')+'</tbody>';
+}
+function detail(g){
+  return g.att.map(function(a){
+    var m=Math.floor((a.sec||0)/60),s=(a.sec||0)%60;
+    return '<div style="margin:6px 0"><b>第 '+a.n+' 次：'+a.total+' / '+(a.max||100)+' 分</b>（注音 '+a.z+'、配合 '+a.m+'、選擇 '+a.q+'；用時 '+m+' 分 '+s+' 秒）'+
+      '<div class="tags bad">'+((a.w||[]).length?(a.w||[]).map(function(l){return '<span>'+esc(l)+'</span>';}).join(""):'<span style="border-color:#9fd5b5;background:#effaf3">全對</span>')+'</div></div>';
+  }).join("");
+}
+function copyTSV(){
+  var gs=window._gs||[],maxN=0;gs.forEach(function(g){g.att.forEach(function(a){if(a.n>maxN)maxN=a.n;});});
+  var head=["班級","座號","姓名"];for(var i=1;i<=maxN;i++)head.push("第"+i+"次");head.push("進步");
+  var lines=[head.join("\t")];
+  gs.forEach(function(g){var row=[g.cls,g.seat,g.name];for(var i=1;i<=maxN;i++){var a=g.att.filter(function(x){return x.n===i;})[0];row.push(a?a.total:"");}
+    row.push(g.att.length>1?g.att[g.att.length-1].total-g.att[0].total:"");lines.push(row.join("\t"));});
+  var text=lines.join("\n"),msg=ge("tsvmsg");
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.left="-9999px";document.body.appendChild(ta);
+  var done=function(ok){msg.textContent=ok?"✅ 已複製，到 Google 試算表貼上即可":"複製失敗";document.body.removeChild(ta);};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){done(true);},function(){ta.select();try{done(document.execCommand("copy"));}catch(e){done(false);}});else{ta.select();done(document.execCommand("copy"));}}catch(e){try{ta.select();done(document.execCommand("copy"));}catch(e2){done(false);}}
+}
+gate();
+</script>
+</body>
+</html>
